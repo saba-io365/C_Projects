@@ -1,22 +1,31 @@
 #include<stdio.h>
 #include<stdlib.h>
-#include<string.h>
 int main(int argc,char *argv[])
 {
 int m1,m2,m3,m4,m5,total;
 float average;
-char name[50];
+const char *name;
 if(argc!=7)
 {
 printf("Usage: %s <Name> <M1> <M2> <M3> <M4> <M5>\n",argv[0]);
 return 1;
 }
-strcpy(name,argv[1]);
-m1=atoi(argv[2]);
-m2=atoi(argv[3]);
-m3=atoi(argv[4]);
-m4=atoi(argv[5]);
-m5=atoi(argv[6]);
+name = argv[1];
+int marks[5];
+for (int i = 0; i < 5; i++) {
+    char *end;
+    long value = strtol(argv[i + 2], &end, 10);
+    if (end == argv[i + 2] || *end || value < 0 || value > 100) {
+        fprintf(stderr, "Each mark must be an integer from 0 to 100.\n");
+        return 1;
+    }
+    marks[i] = (int)value;
+}
+m1 = marks[0];
+m2 = marks[1];
+m3 = marks[2];
+m4 = marks[3];
+m5 = marks[4];
 total=m1+m2+m3+m4+m5;
 average=total/5.0f;
 printf("\n---- STUDENT REPORT ----\n");
@@ -44,7 +53,7 @@ printf("Grade        : B\n");
 else if(average>=60)
 printf("Grade        : C\n");
 else
-nprintf("Grade        : D\n");
+printf("Grade        : D\n");
 }
 return 0;
 }

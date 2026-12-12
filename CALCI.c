@@ -1,23 +1,21 @@
 #include<stdio.h>
-#include<conio.h>
 
-void main() {
+int main(void) {
 int choice;
 double num1,num2,result;
-clrscr();
 printf("______________________________Calculator Menu________________________________\n");
 printf("1. Addition(+)\n");
 printf("2. Subtraction(-)\n");
 printf("3. Multiplication(*)\n");
 printf("4. Division(/)\n");
 printf("Enter your choice(1-4): ");
-scanf("%d",&choice);
+if (scanf("%d", &choice) != 1) return 1;
 
 if(choice >=1 && choice <=4) {
 printf("Number one: ");
-scanf("%lf" , &num1);
+if (scanf("%lf", &num1) != 1) return 1;
 printf("Number two: ");
-scanf("%lf" , &num2);
+if (scanf("%lf", &num2) != 1) return 1;
 
 if(choice == 1) {
 result = num1+num2;
@@ -45,6 +43,5 @@ printf("Division by zero is impossible!");
 else {
 printf("Invalid operator! Please select the option between (1to4)");
 }
-getch();
 
 }

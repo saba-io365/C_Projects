@@ -1,15 +1,12 @@
 #include<stdio.h>
-#include<conio.h>
-int main()
+int main(void)
 {
 FILE*fp;
 char line[300];
-clrscr();
 fp=fopen("feedback.txt","w");
 if(fp==NULL)
 {
 printf("File cannot be opened");
-getch();
 return 1;
 }
 fprintf(fp,"FEEDBACK ABOUT C PROGRAMMING LANGUAGE\n");
@@ -18,7 +15,6 @@ fp=fopen("feedback.txt","a");
 if(fp==NULL)
 {
 printf("File cannot be opened");
-getch();
 return 1;
 }
 fprintf(fp,"1. Even if I don't understand what my mentor was saying,I still can code in C programming language.\n");
@@ -30,7 +26,6 @@ fp=fopen("feedback.txt","r");
 if(fp==NULL)
 {
 printf("File cannot be opened");
-getch();
 return 1;
 }
 while(fgets(line,sizeof(line),fp)!=NULL)
@@ -38,6 +33,5 @@ while(fgets(line,sizeof(line),fp)!=NULL)
 printf("%s",line);
 }
 fclose(fp);
-getch();
 return 0;
 }

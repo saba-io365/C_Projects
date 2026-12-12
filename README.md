@@ -10,12 +10,12 @@ A simple console ATM with PIN login, balance checking, deposits, withdrawals, an
 ![Sample ATM program output](images/atm-output.svg)
 
 ### `CALCI.c` — Calculator
-A menu-based calculator for addition, subtraction, multiplication, and division. Division by zero is handled with a message. This source uses `conio.h` functions (`clrscr()` and `getch()`), which may require a compatible compiler or adjustments.
+A menu-based calculator for addition, subtraction, multiplication, and division. Division by zero is handled with a message.
 
 ![Sample calculator program output](images/calculator-output.svg)
 
 ### `FEEDBACK.c` — Feedback file example
-Writes a short feedback text to `feedback.txt`, reads the file back, and prints its contents. It also uses legacy `conio.h` functions, so compiler compatibility may require adjustments.
+Writes a short feedback text to `feedback.txt`, reads the file back, and prints its contents.
 
 ![Sample feedback program output](images/feedback-output.svg)
 
@@ -48,14 +48,14 @@ Accepts a student name and five marks as command-line arguments, then prints the
 
 ## Build and run
 
-Use a C compiler such as GCC for programs compatible with your environment. For example:
+Build the programs with a C17 compiler such as GCC or Clang. For example:
 
 ```sh
-gcc atm.c -o atm
+cc -std=c17 -Wall -Wextra -Wpedantic atm.c -o atm
 ./atm
 ```
 
-`CALCI.c` and `FEEDBACK.c` use legacy `conio.h`; the default GCC toolchain on many modern systems does not provide it. `STDGRADE.c` expects six arguments after the executable: a name followed by five marks. `STDDATABASE.c` reads its four fields interactively.
+`STDGRADE.c` expects six arguments after the executable: a name followed by five marks. `STDDATABASE.c` reads its four fields interactively.
 
 ## Author
 

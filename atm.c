@@ -1,6 +1,7 @@
+#include <math.h>
 #include <stdio.h>
 
-int main()
+int main(void)
 {
     int pin = 1234;
     int enteredPin;
@@ -10,7 +11,7 @@ int main()
 
     printf("===== WELCOME TO ATM =====\n");
     printf("Enter your PIN: ");
-    scanf("%d", &enteredPin);
+    if (scanf("%d", &enteredPin) != 1) return 1;
 
     if (enteredPin != pin)
     {
@@ -28,7 +29,7 @@ int main()
         printf("3. Withdraw Money\n");
         printf("4. Exit\n");
         printf("Enter your choice: ");
-        scanf("%d", &choice);
+        if (scanf("%d", &choice) != 1) return 1;
 
         switch (choice)
         {
@@ -38,8 +39,8 @@ int main()
 
         case 2:
             printf("Enter deposit amount: ");
-            scanf("%f", &amount);
-            if (amount > 0)
+            if (scanf("%f", &amount) != 1) return 1;
+            if (isfinite(amount) && amount > 0 && isfinite(balance + amount))
             {
                 balance = balance + amount;
                 printf("Money Deposited Successfully!\n");
@@ -53,8 +54,8 @@ int main()
 
         case 3:
             printf("Enter withdrawal amount: ");
-            scanf("%f", &amount);
-            if (amount <= 0)
+            if (scanf("%f", &amount) != 1) return 1;
+            if (!isfinite(amount) || amount <= 0)
             {
                 printf("Invalid Amount!\n");
             }

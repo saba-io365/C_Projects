@@ -1,21 +1,21 @@
 #include<stdio.h>
 
-void main()
+int main(void)
 {
 int rollNo,marks;
 char name[50],department[50];
 
 printf("Enter Roll Number:");
-scanf("%d",&rollNo);
+if (scanf("%d", &rollNo) != 1) return 1;
 
 printf("Enter Name:");
-scanf("%s",name);
+if (scanf("%49s", name) != 1) return 1;
 
 printf("Enter Department:");
-scanf("%s",department);
+if (scanf("%49s", department) != 1) return 1;
 
 printf("Enter Marks:");
-scanf("%d",&marks);
+if (scanf("%d", &marks) != 1) return 1;
 
 printf("\nSTUDENT RECORD\n");
 printf("Roll Number:%d\n",rollNo);
